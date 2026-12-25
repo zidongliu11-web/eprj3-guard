@@ -1,0 +1,3 @@
+{"type":"COMPONENT","id":"ok-r1","ticket":1} || {"designator":"R1","value":"1k","footprint":"R0603","lcsc_part":"C21190","pins":[]}
+{"type":"COMPONENT","id":"bad-json","ticket":1} || {BROKEN JSON LINE
+COMPLETELY_CORRUPT_LINE_WITHOUT_DELIMITER

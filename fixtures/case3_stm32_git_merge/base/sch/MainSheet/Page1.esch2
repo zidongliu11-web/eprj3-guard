@@ -1,0 +1,3 @@
+{"type":"COMPONENT","id":"stm-u1","ticket":1} || {"designator":"U1","value":"STM32F405RGT6","footprint":"LQFP-64","lcsc_part":"C15742","is_ic":true,"pins":[]}
+{"type":"COMPONENT","id":"stm-r1","ticket":1} || {"designator":"R1","value":"10k","footprint":"R0603","lcsc_part":"C25804","pins":[]}
+{"type":"COMPONENT","id":"stm-c1","ticket":1} || {"designator":"C1","value":"100nF","footprint":"C0603","lcsc_part":"C14663","pins":[]}

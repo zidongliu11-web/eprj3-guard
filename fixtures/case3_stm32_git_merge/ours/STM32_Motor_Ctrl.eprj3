@@ -1,0 +1,5 @@
+{
+  "name": "STM32_Motor_Ctrl",
+  "branch": "ours",
+  "process_profile": "jlc-4layer-standard"
+}

@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "layers": 2,
+    "min_trace_width_mm": 0.127,
+    "min_clearance_mm": 0.127,
+    "min_via_drill_mm": 0.3
+  }
+}

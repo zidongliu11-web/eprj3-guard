@@ -1,0 +1,14 @@
+{
+  "variants": [
+    {
+      "name": "Default",
+      "dnp": []
+    },
+    {
+      "name": "LowCost_NoLED",
+      "dnp": [
+        "D1"
+      ]
+    }
+  ]
+}

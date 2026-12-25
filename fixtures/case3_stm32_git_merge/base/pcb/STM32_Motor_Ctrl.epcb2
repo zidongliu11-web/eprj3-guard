@@ -1,0 +1,2 @@
+{"type":"BOARD_META","id":"stm-meta","ticket":1} || {"layers":4}
+{"type":"BOARD_OUTLINE","id":"stm-out","ticket":1} || {"min_x":0.0,"min_y":0.0,"max_x":60.0,"max_y":50.0}

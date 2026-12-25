@@ -1,0 +1,7 @@
+{"type":"BOARD_META","id":"hs-meta","ticket":1} || {"layers":4}
+{"type":"BOARD_OUTLINE","id":"hs-out","ticket":1} || {"min_x":0.0,"min_y":0.0,"max_x":45.0,"max_y":30.0}
+{"type":"FOOTPRINT","id":"hs-fp-u1","ticket":1} || {"designator":"U1","footprint":"QFN-40","layer":"TopLayer","x":15.0,"y":15.0,"pads":[{"id":"hp1","number":"1","net":"3V3","x":14.0,"y":14.0,"width_mm":0.4,"height_mm":0.4},{"id":"hp2","number":"2","net":"GND","x":14.0,"y":16.0,"width_mm":0.4,"height_mm":0.4},{"id":"hp3","number":"3","net":"ETH_TXP","x":16.0,"y":15.0,"width_mm":0.4,"height_mm":0.4}]}
+{"type":"FOOTPRINT","id":"hs-fp-c1","ticket":1} || {"designator":"C1","footprint":"C0402","layer":"TopLayer","x":10.0,"y":14.0,"pads":[]}
+{"type":"FOOTPRINT","id":"hs-fp-j1","ticket":1} || {"designator":"J1","footprint":"RJ45-SMD","layer":"TopLayer","x":35.0,"y":15.0,"pads":[{"id":"hj1","number":"1","net":"ETH_TXP","x":33.0,"y":15.0,"width_mm":0.6,"height_mm":0.6},{"id":"hj2","number":"2","net":"GND","x":33.0,"y":18.0,"width_mm":0.6,"height_mm":0.6}]}
+{"type":"TRACK","id":"hs-trk-1","ticket":1} || {"net":"ETH_TXP","layer":"TopLayer","width_mm":0.1,"points":[[16.0,15.0],[33.0,15.0]]}
+{"type":"VIA","id":"hs-via-1","ticket":1} || {"net":"GND","x":20.0,"y":20.0,"drill_mm":0.22,"diameter_mm":0.4}
