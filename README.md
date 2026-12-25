@@ -58,11 +58,14 @@ flowchart LR
 - **Python 3.10+**（纯标准库核心，**零外部第三方依赖**，内存占用 `< 100 MB`，macOS / Linux / Windows 通用）
 - 可选：最新版嘉立创EDA专业版桌面端（用于 `--mode live` 调用 `lceda-pro` CLI）；可选：`GEMINI_API_KEY`（用于 `--gemini` 实时调用 Google Gemini API）
 
-### 一键运行全量测试与 5 个 `.eprj3` 案例
+### 一键运行全量测试与 6 个 `.eprj3` 案例（及自动生成 1080p 演示视频）
 ```bash
-git clone <your-repo-url>
-cd jlc-eda-ai-ecosystem
+git clone https://github.com/zidongliu11-web/eprj3-guard
+cd eprj3-guard
 bash scripts/reproduce_all.sh
+
+# 一键自动生成 1080p H.264 真实命令执行演示视频（输出至 demo_out/eprj3_guard_demo.mp4）
+python3 scripts/record_demo_video.py
 ```
 
 ### 常用 CLI 命令示例
