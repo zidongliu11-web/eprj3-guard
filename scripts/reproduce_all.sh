@@ -14,7 +14,7 @@ echo " eprj3-guard 一键全量复现与验收脚本 (#嘉立创EDA AI生态热�
 echo "============================================================"
 
 echo ""
-echo "[1/7] 运行 16 项单元测试与集成测试..."
+echo "[1/9] 运行 20 项单元测试与集成测试..."
 python3 -m unittest discover -s tests -v
 
 echo ""
@@ -72,11 +72,28 @@ if [ "$RC_C5" -ne 2 ]; then
 fi
 
 echo ""
-echo "[7/7] MCP Server JSON-RPC 2.0 握手 + EasyEDA Pro CLI Bridge 验收..."
+echo "[7/9] Case 6: 原生 EasyEDA Pro V4.1.128 语法 (行尾 | / ||| 墓碑 / mil 单位 / 多 DOCHEAD 合并)..."
+python3 -m eprj3_guard verify fixtures/case6_native_easyeda_v3/clean --trace-log "$TRACE_LOG"
+set +e
+python3 -m eprj3_guard verify fixtures/case6_native_easyeda_v3/faulty --trace-log "$TRACE_LOG"
+RC_C6=$?
+set -e
+if [ "$RC_C6" -ne 2 ]; then
+  echo "ERROR: Expected exit code 2 for Case 6 faulty, got $RC_C6"
+  exit 1
+fi
+python3 -m eprj3_guard merge fixtures/case6_native_easyeda_v3/clean fixtures/case6_native_easyeda_v3/branch_ours fixtures/case6_native_easyeda_v3/branch_theirs --output "$OUT_DIR/merged_native_v3" --trace-log "$TRACE_LOG"
+
+echo ""
+echo "[8/9] AI Agent 闭环修复演示 (Google Antigravity MCP + Google Gemini)..."
+python3 scripts/run_agent_workflow_demo.py --dry-run
+
+echo ""
+echo "[9/9] MCP Server JSON-RPC 2.0 握手 + EasyEDA Pro CLI Bridge 验收..."
 printf '{"jsonrpc":"2.0","id":1,"method":"initialize"}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n' | python3 -m eprj3_guard mcp >/dev/null
 python3 -m eprj3_guard bridge fixtures/case1_usb_c_buck_clean --action drc --mode mock
 
 echo ""
 echo "============================================================"
-echo " ALL 7 VERIFICATION STAGES PASSED! Trace log: $TRACE_LOG"
+echo " ALL 9 VERIFICATION STAGES PASSED! Trace log: $TRACE_LOG"
 echo "============================================================"

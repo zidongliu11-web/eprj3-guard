@@ -1,7 +1,8 @@
-# eprj3-guard：嘉立创EDA `.eprj3` 确定性工程验收、Git 语义合并 CLI & MCP Server
+# eprj3-guard：嘉立创EDA `.eprj3` 确定性工程验收、Git 语义合并 CLI & AI Agent MCP Server
 
 > **#嘉立创EDA AI生态热身赛**  
-> 适用赛道：**工具生态赛道**（零大模型确定性核心） / **AI Agent 赛道**（内置标准 MCP Server + Google Antigravity `SKILL.md` + Google Gemini API 闭环修复建议器）
+> **申报赛道（单赛道声明）**：**AI Agent 赛道**（依据赛事“每参赛者仅可选择一个赛道参赛”规则，主申 AI Agent 赛道；底层由零依赖确定性 `.eprj3` CLI/MCP 引擎驱动，原生支持 **Google Antigravity MCP 宿主 + Google Gemini API** 闭环检验与受控修复，并附带可复现的多轮 Agent 运行日志 [`examples/agent_session_gemini_antigravity.md`](examples/agent_session_gemini_antigravity.md)）。  
+> **报名与提交前提示**：请在提交前于本地手动安装并打开最新版 **嘉立创EDA专业版** 客户端（`>= V4.1.70`，`eprj3-guard bridge` 自动探测 `LCEDA_PRO_PATH`、macOS `/Applications/JLCEDA Pro.app/Contents/MacOS/lceda-pro` 及 `PATH`）。
 
 `eprj3-guard` 是面向 **嘉立创EDA专业版（EasyEDA Pro）** 新一代文件夹化工程格式 `.eprj3`（`.eprj3` 索引、`.esch2` 原理图、`.epcb2` PCB、`.ecfg` 规则、`.evar` 装配变体）与 `lceda-pro` CLI 的确定性硬件工程工具套件。
 
@@ -46,7 +47,8 @@ flowchart LR
 | **T3** | **Case 3**：STM32F4 Git 协同语义 Diff & 3-Way Merge | `PYTHONPATH=src python3 -m eprj3_guard merge fixtures/case3_stm32_git_merge/base .../ours .../theirs` 与 `.../theirs_clean` | 双方分别新增 `U3`/`J2`、修改 `C1` 不同字段、同时修改 `R1.value`（冲突组） | 冲突组精准报出 `stm-r1.value` 冲突（退出码 `2`）且不丢失 `C1`/`U3`/`J2` 合并；无冲突组返回 `CLEAN`（退出码 `0`）并写出可重新解析的完整 `.eprj3` | ✅ PASS |
 | **T4** | **Case 4**：4 层高速以太网板工艺档位敏感性 | `verify fixtures/case4_4layer_highspeed_profile --profile jlc-2layer-standard` vs `jlc-4layer-standard` | `0.10mm` 阻抗线宽 + `0.22mm` 过孔 | 2 层标准工艺下 **FAIL**（触发 `DFM-001` & `DFM-002`，退出码 `2`）；切换 4 层标准工艺后 **PASS**（`0 ERROR`，退出码 `0`） | ✅ PASS |
 | **T5** | **Case 5**：损坏 `.esch2` 行 / 空 `.evar` / 缺 `.epcb2` 边界容错 | `PYTHONPATH=src python3 -m eprj3_guard verify fixtures/case5_malformed_boundary` | 含截断 JSON、缺 `||` 分隔符、空变体文件、缺失 PCB 目录 | **绝不崩溃**，保留合法元件 `R1` 并准确报告 `SCHEMA-001` / `SCHEMA-005` / `SCHEMA-008`（退出码 `2`） | ✅ PASS |
-| **T6** | **MCP Server & `lceda-pro` Bridge** | `python3 -m eprj3_guard mcp` & `bridge ... --action drc --mode mock` | JSON-RPC 2.0 `initialize` / `tools/list` / `tools/call` | 正确暴露 6 个 MCP 工具并执行 `eprj3_verify`；Bridge 清晰区分 `live` / `mock` 模式 | ✅ PASS |
+| **T6** | **Case 6**：原生 EasyEDA Pro `V4.1.128` 多 `DOCHEAD` 工程（含行尾 `\|`、`\|\|\|` 墓碑、`ATTR parentId`、`PAD_NET`、`mil` 单位、`\|\|` `.ecfg`） | `verify fixtures/case6_native_easyeda_v3/clean`、`faulty` 与 `merge clean branch_ours branch_theirs` | 原生 `4.1.128` 语法 + 多段重复 `META`/`e1` ID + `3.0 mil` 细线 / `7.0 mil` 过孔 | `clean` 零解析警告 **PASS**（exit `0`）；`faulty` 精准检出 `DFM-001/002` 与 `BOM-002`（exit `2`）；3-Way Merge 按 `(section_uuid, type, id)` 合并且不丢失任何 `DOCHEAD` 符号段 | ✅ PASS |
+| **T7** | **AI Agent MCP 闭环修复演示**（Google Antigravity MCP + Google Gemini） | `python3 scripts/run_agent_workflow_demo.py --dry-run --out-dir examples` | `case6_native_easyeda_v3/faulty`（5 ERROR） | 经由真实 JSON-RPC 2.0 MCP 6 轮调用完成 `inspect -> verify(5 ERROR) -> Gemini 诊断 -> 受控写回 -> verify(0 ERROR PASS)` 并落盘 `.md`/`.jsonl` 日志 | ✅ PASS |
 
 ---
 
