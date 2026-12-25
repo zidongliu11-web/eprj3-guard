@@ -8,7 +8,7 @@ from typing import Any
 
 @dataclass(frozen=True)
 class LogRecord:
-    """One record in an EasyEDA Pro .esch2 / .epcb2 / .epan2 log-document file."""
+    """One record in an EasyEDA Pro .esch2 / .epcb2 / .ecfg / .epan2 log-document file."""
 
     line_no: int
     record_type: str
@@ -17,19 +17,28 @@ class LogRecord:
     outer: dict[str, Any]
     inner: dict[str, Any]
     source_file: str = ""
+    section_uuid: str = ""
+    is_tombstone: bool = False
+    has_trailing_pipe: bool = False
+
+    def composite_key(self) -> tuple[str, str, str]:
+        return (self.section_uuid, self.record_type, self.record_id)
 
     def to_log_line(self) -> str:
         import json
 
         outer_obj = dict(self.outer)
         outer_obj["type"] = self.record_type
-        outer_obj["id"] = self.record_id
+        if not (self.record_type == "DOCHEAD" and "id" not in self.outer):
+            outer_obj["id"] = self.record_id
         outer_obj["ticket"] = self.ticket
-        return (
-            json.dumps(outer_obj, ensure_ascii=False, separators=(",", ":"))
-            + " || "
-            + json.dumps(self.inner, ensure_ascii=False, separators=(",", ":"))
-        )
+        outer_str = json.dumps(outer_obj, ensure_ascii=False, separators=(",", ":"))
+        if self.is_tombstone:
+            return outer_str + "|||"
+        inner_str = json.dumps(self.inner, ensure_ascii=False, separators=(",", ":"))
+        if self.has_trailing_pipe:
+            return outer_str + "||" + inner_str + "|"
+        return outer_str + " || " + inner_str
 
 
 @dataclass
