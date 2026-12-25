@@ -1,0 +1,34 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"SYMBOL","client":"948fe603f61dc036","uuid":"sym-res-001","editVersion":"4.1.128","user":{}}|
+{"type":"META","ticket":1,"id":"META"}||{"name":"RES.1"}|
+{"type":"PART","ticket":1,"id":"e1"}||{"partId":"RES.1","name":"RES"}|
+{"type":"PIN","ticket":2,"id":"p1"}||{"num":"1","name":"1","electric":"PASSIVE","x":-20,"y":0}|
+{"type":"PIN","ticket":3,"id":"p2"}||{"num":"2","name":"2","electric":"PASSIVE","x":20,"y":0}|
+{"type":"DOCHEAD","ticket":1}||{"docType":"SYMBOL","client":"948fe603f61dc036","uuid":"sym-cap-002","editVersion":"4.1.128","user":{}}|
+{"type":"META","ticket":1,"id":"META"}||{"name":"CAP.1"}|
+{"type":"PART","ticket":1,"id":"e1"}||{"partId":"CAP.1","name":"CAP"}|
+{"type":"PIN","ticket":2,"id":"p1"}||{"num":"1","name":"1","electric":"PASSIVE","x":-20,"y":0}|
+{"type":"PIN","ticket":3,"id":"p2"}||{"num":"2","name":"2","electric":"PASSIVE","x":20,"y":0}|
+{"type":"DOCHEAD","ticket":1}||{"docType":"SCH","client":"948fe603f61dc036","uuid":"6604afd98a39f581","editVersion":"4.1.128","user":{}}|
+{"type":"META","ticket":1,"id":"META"}||{"sheetTitle":"Page1"}|
+{"type":"COMPONENT","ticket":10,"id":"e1"}||{"partId":"RES.1","x":200,"y":100,"rotation":0,"attrs":{}}|
+{"type":"ATTR","ticket":11,"id":"attr-r1-des"}||{"parentId":"e1","key":"Designator","value":"R1"}|
+{"type":"ATTR","ticket":12,"id":"attr-r1-val"}||{"parentId":"e1","key":"Name","value":"10k"}|
+{"type":"ATTR","ticket":13,"id":"attr-r1-fp"}||{"parentId":"e1","key":"Footprint","value":"R0603"}|
+{"type":"ATTR","ticket":14,"id":"attr-r1-lcsc"}||{"parentId":"e1","key":"Supplier Part","value":"C25804"}|
+{"type":"ATTR","ticket":15,"id":"attr-r1-bom"}||{"parentId":"e1","key":"Add into BOM","value":"yes"}|
+{"type":"COMPONENT","ticket":20,"id":"e2"}||{"partId":"CAP.1","x":300,"y":100,"rotation":0,"attrs":{}}|
+{"type":"ATTR","ticket":21,"id":"attr-c1-des"}||{"parentId":"e2","key":"Designator","value":"C1"}|
+{"type":"ATTR","ticket":22,"id":"attr-c1-val"}||{"parentId":"e2","key":"Name","value":"100nF"}|
+{"type":"ATTR","ticket":23,"id":"attr-c1-fp"}||{"parentId":"e2","key":"Footprint","value":"C0603"}|
+{"type":"ATTR","ticket":24,"id":"attr-c1-lcsc"}||{"parentId":"e2","key":"Supplier Part","value":"C14663"}|
+{"type":"ATTR","ticket":25,"id":"attr-c1-bom"}||{"parentId":"e2","key":"Add into BOM","value":"yes"}|
+{"type":"WIRE","ticket":30,"id":"w-vin"}||{"zIndex":32,"groupId":"","locked":false}|
+{"type":"LINE","ticket":31,"id":"l-vin"}||{"lineGroup":"w-vin","startX":140,"startY":100,"endX":180,"endY":100}|
+{"type":"ATTR","ticket":32,"id":"attr-w-vin"}||{"parentId":"w-vin","key":"NET","value":"3V3"}|
+{"type":"WIRE","ticket":33,"id":"w-mid"}||{"zIndex":32,"groupId":"","locked":false}|
+{"type":"LINE","ticket":34,"id":"l-mid"}||{"lineGroup":"w-mid","startX":220,"startY":100,"endX":280,"endY":100}|
+{"type":"ATTR","ticket":35,"id":"attr-w-mid"}||{"parentId":"w-mid","key":"NET","value":"RC_OUT"}|
+{"type":"WIRE","ticket":36,"id":"w-gnd"}||{"zIndex":32,"groupId":"","locked":false}|
+{"type":"LINE","ticket":37,"id":"l-gnd"}||{"lineGroup":"w-gnd","startX":320,"startY":100,"endX":360,"endY":100}|
+{"type":"ATTR","ticket":38,"id":"attr-w-gnd"}||{"parentId":"w-gnd","key":"NET","value":"GND"}|
+{"type":"LINE","ticket":878,"id":"48297511287d0c7c"}|||

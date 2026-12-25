@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 from dataclasses import asdict, dataclass, field
@@ -12,6 +13,19 @@ from typing import Any
 
 from .parser import parse_eprj3_project
 from .verifier import verify_project
+
+MIN_EASYEDA_CLI_VERSION = (4, 1, 70)
+
+STANDARD_CLI_CANDIDATE_PATHS: tuple[str, ...] = (
+    "/Applications/JLCEDA Pro.app/Contents/MacOS/lceda-pro",
+    "/Applications/EasyEDA Pro.app/Contents/MacOS/easyeda-pro",
+    "~/Applications/JLCEDA Pro.app/Contents/MacOS/lceda-pro",
+    "~/Applications/EasyEDA Pro.app/Contents/MacOS/easyeda-pro",
+    "/opt/lceda-pro/lceda-pro",
+    "/usr/local/bin/lceda-pro",
+    "C:/Program Files/JLCEDA Pro/lceda-pro.exe",
+    "C:/Program Files/EasyEDA Pro/easyeda-pro.exe",
+)
 
 
 EDA_JS_SNIPPETS: dict[str, str] = {
@@ -53,16 +67,47 @@ class BridgeCommandPlan:
         return asdict(self)
 
 
-def detect_easyeda_cli() -> str | None:
-    """Locate lceda-pro / easyeda-pro CLI binary on PATH or via EASYEDA_CLI_BIN."""
-    env_bin = os.environ.get("EASYEDA_CLI_BIN", "").strip()
-    if env_bin and Path(env_bin).exists():
-        return env_bin
+def detect_easyeda_cli(
+    extra_candidates: tuple[str, ...] = (),
+) -> str | None:
+    """Locate lceda-pro / easyeda-pro CLI binary via env vars, PATH, or standard macOS/Linux/Win bundles."""
+    for env_var in ("LCEDA_PRO_PATH", "EASYEDA_CLI_BIN"):
+        env_bin = os.environ.get(env_var, "").strip()
+        if env_bin and Path(env_bin).expanduser().exists():
+            return str(Path(env_bin).expanduser())
     for name in ("lceda-pro", "easyeda-pro", "easyeda-cli"):
         found = shutil.which(name)
         if found:
             return found
+    for raw_path in (*extra_candidates, *STANDARD_CLI_CANDIDATE_PATHS):
+        p = Path(raw_path).expanduser()
+        if p.exists():
+            return str(p)
     return None
+
+
+def probe_cli_version(binary_path: str, timeout_sec: int = 5) -> dict[str, Any]:
+    """Probe lceda-pro --help / --version to check >= 4.1.70 CLI support."""
+    try:
+        proc = subprocess.run(
+            [binary_path, "--help"],
+            capture_output=True,
+            text=True,
+            timeout=timeout_sec,
+            check=False,
+        )
+        combined = f"{proc.stdout}\n{proc.stderr}"
+        m = re.search(r"(\d+)\.(\d+)\.(\d+)", combined)
+        if m:
+            ver = (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            return {
+                "version": ".".join(str(x) for x in ver),
+                "meets_min_version": ver >= MIN_EASYEDA_CLI_VERSION,
+                "min_required": "4.1.70",
+            }
+        return {"version": "unknown", "meets_min_version": None, "min_required": "4.1.70"}
+    except (OSError, subprocess.SubprocessError) as exc:
+        return {"version": "unavailable", "error": str(exc), "min_required": "4.1.70"}
 
 
 def _resolve_index_file(project_path: str | Path) -> Path:

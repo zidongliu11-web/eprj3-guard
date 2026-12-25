@@ -1,0 +1,2 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"ECFG","uuid":"ecfg-001","editVersion":"4.1.128"}|
+{"type":"META","ticket":2,"id":"META"}||{"rules":{"layers":2,"min_trace_width_mm":0.127,"min_clearance_mm":0.127,"min_via_drill_mm":0.3}}|
