@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eprj3-guard"
+version = "0.1.0"
+description = "Deterministic .eprj3 parser, semantic Git diff/3-way merge, ERC/SYNC/DFM/BOM pre-tapeout verifier, lceda-pro CLI bridge, and MCP Server for JLCPCB EasyEDA Pro"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+keywords = ["easyeda", "jlc", "jlcpcb", "eprj3", "eda", "pcb", "dfm", "erc", "mcp", "hardware"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+
+[project.scripts]
+eprj3-guard = "eprj3_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
